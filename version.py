@@ -1,5 +1,5 @@
 """
-Discord DNS — single source of truth for the version.
+NetFire DNS — single source of truth for the version.
 
 The version used to be typed by hand into the window title, the tray, the
 guide, the diagnostics header and the single-instance lookup. Bumping it meant
@@ -7,12 +7,12 @@ finding every copy, and the window lookup silently broke when one was missed.
 Everything now reads it from here.
 """
 
-APP_NAME = "Discord DNS"
-APP_VERSION = "3.7.0"
-APP_TITLE = f"{APP_NAME} v{APP_VERSION.rsplit('.', 1)[0]}"   # "Discord DNS v3.7"
+APP_NAME = "NetFire DNS"
+APP_VERSION = "3.8.0"
+APP_TITLE = f"{APP_NAME} v{APP_VERSION.rsplit('.', 1)[0]}"   # "NetFire DNS v3.8"
 
 # Public repository the update checker and the guide point at
-REPO_SLUG = "berkelmali/Discord-DNS"
+REPO_SLUG = "berkelmali/NetFire-DNS"
 REPO_URL = f"https://github.com/{REPO_SLUG}"
 RELEASES_URL = f"{REPO_URL}/releases"
 

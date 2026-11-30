@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — DNS Leak Test & Browser Secure-DNS Check
+NetFire DNS v3.8 — DNS Leak Test & Browser Secure-DNS Check
 
 Two questions a user cannot answer by looking at their adapter settings:
 

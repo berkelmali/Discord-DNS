@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — DPI Bypass Facade & ISP Auto-Detector
+NetFire DNS v3.8 — DPI Bypass Facade & ISP Auto-Detector
 
 The bypass itself is now ours: dpi_engine.py drives WinDivert directly, so no
 external goodbyedpi.exe process is downloaded or launched in the normal path.
@@ -38,7 +38,7 @@ ENGINE_GOODBYEDPI = "goodbyedpi"
 
 def _get_bin_dir() -> str:
     appdata = os.environ.get("APPDATA", os.path.expanduser("~"))
-    bin_dir = os.path.join(appdata, "DiscordDNS", "bin")
+    bin_dir = os.path.join(appdata, "NetFireDNS", "bin")
     os.makedirs(bin_dir, exist_ok=True)
     return bin_dir
 
@@ -292,7 +292,7 @@ def start_dpi_bypass(mode: str = "superonline", allow_fallback: bool = True) -> 
     """
     Start the bypass. Uses our own WinDivert engine; only if that cannot open the
     driver does it fall back to the bundled/downloaded GoodbyeDPI process.
-    Modes: "superonline", "ttnet", "vodafone", "general", "discord_only".
+    Modes: "superonline", "ttnet", "vodafone", "general", "targets_only".
     """
     global _active_engine
 

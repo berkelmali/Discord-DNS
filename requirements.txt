@@ -1,4 +1,4 @@
-# Discord DNS v3.0 — Bağımlılıklar
+# NetFire DNS v3.0 — Bağımlılıklar
 # Kurulum: pip install -r requirements.txt
 
 customtkinter>=6.0.0    # Modern dark-theme Tkinter wrapper

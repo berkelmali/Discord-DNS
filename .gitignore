@@ -9,7 +9,7 @@ build/
 # every rebuild added ~31 MB to the repository
 dist/
 *.spec
-!Discord_DNS_v3.spec
+!NetFire_DNS.spec
 
 # Persistent local backup and bin directories generated at runtime
 *.log
@@ -33,7 +33,7 @@ ENV/
 config.json
 original_dns_backup.json
 *dns_backup*.json
-DiscordDNS/
+NetFireDNS/
 bin/
 assets/goodbyedpi/
 assets/windivert/*.zip

@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Native DPI Bypass Engine
+NetFire DNS v3.8 — Native DPI Bypass Engine
 Our own packet-level bypass, replacing the external goodbyedpi.exe process.
 
 How it works
@@ -48,8 +48,8 @@ TCP_FILTER = (
 )
 QUIC_FILTER = "outbound and !loopback and !impostor and udp and udp.DstPort == 443"
 
-# Discord voice and its STUN traffic. The port ranges are the ones the most
-# widely used Discord bypass (zapret-discord-youtube, MIT) targets in its own
+# Voice chat and its STUN traffic. The port ranges are the ones the most
+# widely used zapret configuration (MIT) targets in its own
 # strategy files: 50000-50100 for voice media, 19294-19344 for STUN/RTC.
 UDP_VOICE_FILTER = (
     "outbound and !loopback and !impostor and udp and udp.PayloadLength > 0 and ("
@@ -57,12 +57,12 @@ UDP_VOICE_FILTER = (
     "(udp.DstPort >= 19294 and udp.DstPort <= 19344))"
 )
 
-# Discord's own domains. Taken from the same project's host list, then each one
+# The target service's own domains. Taken from the same project's host list, then each one
 # checked here before inclusion: it must resolve, and the certificate it serves
-# must name a Discord domain. Three entries on that list failed — two no longer
+# must name a domain of the service. Three entries on that list failed — two no longer
 # resolve and one is not a real domain — and are left out. discordapp.net has no
 # apex record but serves media.discordapp.net, so it stays (matching is by suffix).
-DISCORD_DOMAINS: Tuple[str, ...] = (
+TARGET_DOMAINS: Tuple[str, ...] = (
     "discord.com", "discord.gg", "discord.media", "discordapp.com", "discordapp.net",
     "discordcdn.com", "discord.co", "discord.app", "discord.dev", "discord.new",
     "discord.gift", "discord.gifts", "discord.design", "discord.store", "dis.gd",
@@ -109,7 +109,7 @@ class DpiConfig:
     native_frag: bool = False      # split at the IP layer instead of the TCP one
     handle_http: bool = True       # also rewrite plain HTTP requests
     http_mangle: bool = True       # `Host:` → `hOsT:`
-    http_mix_case: bool = False    # dIsCoRd.CoM in the Host value
+    http_mix_case: bool = False    # eXaMpLe.CoM in the Host value
     http_swap_spaces: bool = False # move a space from `Host:` to after the method
     block_quic: bool = False       # drop UDP/443 so browsers fall back to TCP TLS
     # Sequence overlap: the first segment starts this many bytes *before* the
@@ -118,7 +118,7 @@ class DpiConfig:
     # for, so it only ever sees the real request; a DPI box that reassembles from
     # the earliest byte it saw reads the fake one first. 0 = off.
     seqovl: int = 0
-    # Discord voice over UDP. Experimental: it cannot be verified without a live
+    # Voice chat over UDP. Experimental: it cannot be verified without a live
     # voice session on a line that blocks voice, so it stays off by default.
     udp_voice: bool = False
     udp_fake_repeats: int = 6      # decoys sent ahead of each early voice packet
@@ -174,12 +174,12 @@ PRESETS: Dict[str, DpiConfig] = {
         split_position=2, split_at_sni=True, reverse_order=True,
         decoy=True, block_rst=True, block_quic=False,
     ),
-    "discord_only": DpiConfig(
-        name="Sadece Discord",
-        description="Yalnızca Discord alan adlarına dokunur, diğer trafiği hiç değiştirmez",
+    "targets_only": DpiConfig(
+        name="Sadece Hedef Siteler",
+        description="Yalnızca hedef alan adlarına dokunur, diğer trafiği hiç değiştirmez",
         split_position=2, split_at_sni=True, reverse_order=True,
         decoy=True, block_quic=False,
-        hostnames=DISCORD_DOMAINS,
+        hostnames=TARGET_DOMAINS,
     ),
     "hardened": DpiConfig(
         name="Sertleştirilmiş",
@@ -213,13 +213,13 @@ PRESETS: Dict[str, DpiConfig] = {
     ),
     "seqovl": DpiConfig(
         name="Sıra Örtüşmesi",
-        # The primary TCP technique of zapret-discord-youtube (MIT), the most
-        # widely used Discord bypass: split after the first byte, with the first
+        # The primary TCP technique of the most widely used zapret configuration
+        # (MIT): split after the first byte, with the first
         # segment reaching 568 bytes back into a fake ClientHello. Implemented
         # here from the idea, not copied — the overlap pattern is generated at
         # runtime from this machine's own TLS stack.
         description="Sıra örtüşmesi: ilk parça sahte bir ClientHello'nun üstüne biner — "
-                    "en yaygın Discord aracının ana tekniği",
+                    "en yaygın zapret yapılandırmasının ana tekniği",
         split_position=1, split_at_sni=False, reverse_order=False,
         decoy=False, seqovl=568, block_rst=True, block_quic=True,
     ),
@@ -269,14 +269,14 @@ def _is_hostname(entry: str) -> bool:
 def load_hostname_list(path: Optional[str] = None) -> Tuple[str, ...]:
     """
     Read a domain list (GoodbyeDPI's --blacklist) from
-    %APPDATA%\\DiscordDNS\\blacklist.txt, one domain per line, # for comments.
+    %APPDATA%\\NetFireDNS\\blacklist.txt, one domain per line, # for comments.
 
     When the file exists, the engine only touches those domains and leaves the
     rest of the machine's traffic completely alone.
     """
     if path is None:
         appdata = os.environ.get("APPDATA", os.path.expanduser("~"))
-        path = os.path.join(appdata, "DiscordDNS", "blacklist.txt")
+        path = os.path.join(appdata, "NetFireDNS", "blacklist.txt")
 
     try:
         if not os.path.isfile(path):
@@ -623,7 +623,7 @@ class NativeDpiEngine:
         handle.send(packet, addr)
 
     def _run_udp(self) -> None:
-        """Watch the first packets of each Discord voice flow."""
+        """Watch the first packets of each voice flow."""
         handle = self._udp_handle
         if handle is None:
             return
@@ -655,7 +655,7 @@ class NativeDpiEngine:
         Put decoys ahead of the opening packets of a voice flow.
 
         A DPI box classifies a UDP flow from its first few datagrams. Sending a
-        burst of decoys before them — the approach zapret-discord-youtube uses
+        burst of decoys before them — the approach the zapret configurations use
         for exactly these ports — gives the classifier something else to look
         at. Only the first `udp_cutoff` packets of a flow are touched, so an
         established call pays nothing. Decoys a voice server receives are just

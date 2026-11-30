@@ -1,6 +1,6 @@
-# Discord DNS — Katkıda Bulunma Rehberi (Contributing Guide)
+# NetFire DNS — Katkıda Bulunma Rehberi (Contributing Guide)
 
-Projemize katkıda bulunmak istediğiniz için teşekkür ederiz! **Discord DNS**, topluluk katkılarıyla büyüyen açık kaynaklı bir yazılımdır.
+Projemize katkıda bulunmak istediğiniz için teşekkür ederiz! **NetFire DNS**, topluluk katkılarıyla büyüyen açık kaynaklı bir yazılımdır.
 
 ## 🛠 Nasıl Katkıda Bulunabilirsiniz?
 
@@ -16,7 +16,7 @@ Projemize katkıda bulunmak istediğiniz için teşekkür ederiz! **Discord DNS*
 Projeye katkıda bulunurken sistem bağlantı durumunu ve ses bölgesi ping matrisini test etmek için `tests/test_connection.py` teşhis aracını kullanabilirsiniz:
 
 ```bash
-# Sistem, İSS, Discord uç noktaları ve Ses Bölgesi Ping Matrisini test etmek için:
+# Sistem, İSS, hedef uç noktalar ve Ses Bölgesi Ping Matrisini test etmek için:
 python tests/test_connection.py
 ```
 

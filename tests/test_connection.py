@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Contributor Diagnostic Suite: Connection Tester
+NetFire DNS v3.8 — Contributor Diagnostic Suite: Connection Tester
 Run: python -m tests.test_connection (or python tests/test_connection.py)
 """
 
@@ -11,13 +11,13 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import dns_manager
-import discord_checker
+import connection_checker
 import dpi_bypass
 import admin_utils
 
 def run_tests():
     print("=" * 60)
-    print("  DISCORD DNS v3.7 -- SYSTEM & CONNECTION DIAGNOSTIC TESTER")
+    print("  NETFIRE DNS v3.8 -- SYSTEM & CONNECTION DIAGNOSTIC TESTER")
     print("=" * 60)
 
     # Test 1: Admin privileges
@@ -51,9 +51,9 @@ def run_tests():
         print(f"    - Preset: {current_dns.get('preset_name')}")
         print(f"    - DHCP: {current_dns.get('is_dhcp')}")
 
-    # Test 4: Primary Discord Endpoints Connectivity
-    print("\n[4/5] Testing Primary Discord Endpoints...")
-    disc_status = discord_checker.check_discord_connection()
+    # Test 4: Primary Target Endpoints Connectivity
+    print("\n[4/5] Testing Primary Target Endpoints...")
+    disc_status = connection_checker.check_target_connection()
     print(f"  Overall Status  : {'ACCESSIBLE' if disc_status['accessible'] else 'UNREACHABLE'}")
     print(f"  Average Ping    : {disc_status['ping_ms']} ms")
     for r in disc_status["host_results"]:
@@ -62,7 +62,7 @@ def run_tests():
     # Test 5: Voice Regions Ping Matrix
     print("\n[5/5] Testing Voice Server Region Ping Matrix...")
     start_time = time.time()
-    v_results = discord_checker.check_voice_regions()
+    v_results = connection_checker.check_voice_regions()
     elapsed = (time.time() - start_time) * 1000
     print(f"  Matrix Completed in {int(elapsed)} ms:")
     for label, info in sorted(v_results.items(), key=lambda x: x[1]["ms"] if x[1]["ok"] else 9999):

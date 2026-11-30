@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Network Memory
+NetFire DNS v3.8 — Network Memory
 Remembers which settings measurably worked on each network, so the next
 connection on that network starts on the right channel and profile instead of
 walking the whole strategy ladder again.
@@ -7,7 +7,7 @@ walking the whole strategy ladder again.
 A "network" is identified by the ISP's autonomous system, the Wi-Fi name (or
 adapter for wired links) and the default gateway. The three are hashed into a
 short fingerprint; only that fingerprint and a human-readable label are stored,
-locally, in %APPDATA%\\DiscordDNS\\networks.json. Nothing here leaves the machine.
+locally, in %APPDATA%\\NetFireDNS\\networks.json. Nothing here leaves the machine.
 
 Choices the user makes by hand always win: the interface only applies a
 remembered entry when the user has not picked a channel or profile themselves.
@@ -34,7 +34,7 @@ _lock = threading.Lock()
 
 
 def _store_path() -> str:
-    base = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "DiscordDNS")
+    base = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "NetFireDNS")
     os.makedirs(base, exist_ok=True)
     return os.path.join(base, "networks.json")
 

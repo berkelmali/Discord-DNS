@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Discord_DNS_v3',
+    name='NetFire_DNS',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

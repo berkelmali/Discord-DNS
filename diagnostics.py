@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Self-Diagnostics
+NetFire DNS v3.8 — Self-Diagnostics
 Builds a single, shareable report answering "is this actually working on my
 machine, and if not, why?".
 

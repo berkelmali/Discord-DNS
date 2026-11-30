@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — DNS Manager
+NetFire DNS v3.8 — DNS Manager
 Handles DNS read/write via PowerShell (primary) with netsh fallback.
 Includes DoH (DNS-over-HTTPS) encryption, socket optimization, and multi-preset management.
 All subprocess calls use CREATE_NO_WINDOW to prevent console flicker.
@@ -44,14 +44,14 @@ DNS_PRESETS = {
 # ─── Backup File Path ────────────────────────────────────────────────────────────
 
 def _get_backup_dir() -> str:
-    """Return the persistent app data directory (%APPDATA%\\DiscordDNS\\)."""
+    """Return the persistent app data directory (%APPDATA%\\NetFireDNS\\)."""
     appdata = os.environ.get("APPDATA", os.path.expanduser("~"))
-    backup_dir = os.path.join(appdata, "DiscordDNS")
+    backup_dir = os.path.join(appdata, "NetFireDNS")
     os.makedirs(backup_dir, exist_ok=True)
     return backup_dir
 
 def _get_backup_path() -> str:
-    """Return persistent backup path inside %APPDATA%\\DiscordDNS\\."""
+    """Return persistent backup path inside %APPDATA%\\NetFireDNS\\."""
     return os.path.join(_get_backup_dir(), "original_dns_backup.json")
 
 BACKUP_FILE = _get_backup_path()
@@ -561,8 +561,8 @@ def load_config() -> dict:
     return clean
 
 REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
-APP_REG_KEY = "DiscordDNS"
-TASK_NAME = "DiscordDNS_Autostart"
+APP_REG_KEY = "NetFireDNS"
+TASK_NAME = "NetFireDNS_Autostart"
 
 
 def _startup_command() -> str:

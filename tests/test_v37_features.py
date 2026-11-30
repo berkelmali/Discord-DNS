@@ -1,7 +1,7 @@
 """
-Discord DNS v3.7 — Feature Test Suite
+NetFire DNS v3.8 — Feature Test Suite
 Covers what v3.7 added: the sequence-overlap strategy, voice (UDP) decoys,
-the extended Discord domain list, user options over presets, network memory,
+the extended target domain list, user options over presets, network memory,
 the DNS leak test / browser secure-DNS parsing and the update checker.
 
 Needs no Administrator rights and touches no traffic — packets are fed to the
@@ -162,13 +162,13 @@ def test_udp_voice():
 
 def test_domains_and_options():
     print("\n[3] Alan adı listesi ve kullanıcı seçenekleri")
-    check("21 Discord alan adı", len(dpi_engine.DISCORD_DOMAINS) == 21)
-    only = dpi_engine.PRESETS["discord_only"]
+    check("21 hedef alan adı", len(dpi_engine.TARGET_DOMAINS) == 21)
+    only = dpi_engine.PRESETS["targets_only"]
     for host in ("discord.gg", "cdn.discordapp.com", "media.discordapp.net",
                  "discord-attachments-uploads-prd.storage.googleapis.com", "dis.gd"):
-        check(f"discord_only → {host}", only.matches_host(host))
-    check("discord_only google.com'a dokunmuyor", not only.matches_host("www.google.com"))
-    check("discord_only benzer adlara kanmıyor", not only.matches_host("notdiscord.com"))
+        check(f"targets_only → {host}", only.matches_host(host))
+    check("targets_only google.com'a dokunmuyor", not only.matches_host("www.google.com"))
+    check("targets_only benzer adlara kanmıyor", not only.matches_host("notdiscord.com"))
 
     saved = dpi_engine.user_options()
     try:
