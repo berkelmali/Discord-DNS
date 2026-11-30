@@ -1,10 +1,10 @@
 """
-Discord DNS v3.7 — Wire Proof (no Administrator needed)
+NetFire DNS v3.8 — Wire Proof (no Administrator needed)
 Answers one question: what *actually* leaves this machine when the engine
 touches a connection?
 
 It does not simulate the engine. It takes a genuine ClientHello produced by
-OpenSSL (the same bytes Chrome or Discord would send), feeds it through the real
+OpenSSL (the same bytes a browser would send), feeds it through the real
 NativeDpiEngine._handle_packet() with a recording stand-in for the driver, and
 prints every byte the engine would hand to WinDivert.
 

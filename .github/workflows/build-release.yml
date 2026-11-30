@@ -30,24 +30,24 @@ jobs:
       - name: Show output
         run: |
           Get-ChildItem dist/ -Recurse
-          (Get-Item dist/Discord_DNS_v3.exe).Length / 1MB
+          (Get-Item dist/NetFire_DNS.exe).Length / 1MB
 
       - name: Create GitHub Release & upload EXE
         uses: softprops/action-gh-release@v2
         with:
-          name: "Discord DNS ${{ github.ref_name }}"
+          name: "NetFire DNS ${{ github.ref_name }}"
           body: |
-            ## Discord DNS ${{ github.ref_name }}
+            ## NetFire DNS ${{ github.ref_name }}
 
             ### 📥 Kurulum
-            1. Aşağıdaki **Discord_DNS_v3.exe** dosyasını indirin
+            1. Aşağıdaki **NetFire_DNS.exe** dosyasını indirin
             2. Çift tıklayarak çalıştırın (Yönetici izni isteyecektir)
             3. Başka hiçbir kurulum gerekmez!
 
             ### ⚠️ Notlar
             - Windows Defender veya antivirüs yazılımı uyarı verebilir — bu PyInstaller kaynaklıdır, güvenle izin verebilirsiniz
             - Uygulama yönetici yetkisi gerektirir (DNS ayarları ve DPI bypass için)
-          files: dist/Discord_DNS_v3.exe
+          files: dist/NetFire_DNS.exe
           draft: false
           prerelease: false
           generate_release_notes: true

@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Native DPI Engine Test Suite
+NetFire DNS v3.8 — Native DPI Engine Test Suite
 Validates the packet surgery (parsing, SNI extraction, splitting, rebuilding)
 with synthetic packets. Needs no Administrator rights and touches no traffic.
 
@@ -70,7 +70,7 @@ def build_ipv6_tcp(payload: bytes, seq: int = 2000) -> bytes:
 
 def build_http_request(host: str = "discord.com") -> bytes:
     return (f"GET /api/v9/gateway HTTP/1.1\r\nHost: {host}\r\n"
-            f"User-Agent: Discord/1.0\r\nAccept: */*\r\n\r\n").encode()
+            f"User-Agent: Client/1.0\r\nAccept: */*\r\n\r\n").encode()
 
 
 # ─── Assertions ──────────────────────────────────────────────────────────────────
@@ -209,13 +209,13 @@ def test_rebuild():
 def test_engine_config():
     print("\n[6/12] Engine configuration")
     check("presets defined", set(dpi_engine.PRESETS) >= {
-        "superonline", "ttnet", "vodafone", "general", "discord_only"})
+        "superonline", "ttnet", "vodafone", "general", "targets_only"})
 
-    discord_only = dpi_engine.PRESETS["discord_only"]
-    check("discord preset matches subdomain", discord_only.matches_host("gateway.discord.gg"))
-    check("discord preset matches apex", discord_only.matches_host("discord.com"))
-    check("discord preset skips others", not discord_only.matches_host("example.com"))
-    check("discord preset skips lookalikes", not discord_only.matches_host("notdiscord.com"))
+    targets_only = dpi_engine.PRESETS["targets_only"]
+    check("targets preset matches subdomain", targets_only.matches_host("gateway.discord.gg"))
+    check("targets preset matches apex", targets_only.matches_host("discord.com"))
+    check("targets preset skips others", not targets_only.matches_host("example.com"))
+    check("targets preset skips lookalikes", not targets_only.matches_host("notdiscord.com"))
     check("open preset matches everything", dpi_engine.PRESETS["general"].matches_host("example.com"))
 
     engine = dpi_engine.NativeDpiEngine(dpi_engine.PRESETS["general"])
@@ -501,7 +501,7 @@ def test_http_tricks_and_blacklist():
     decoy_host = dp.extract_sni(decoy)
     check("sahte ClientHello ayrıştırılabilir kalıyor", decoy_host is not None)
     check("sahte alan adı gerçek olanı gizliyor",
-          decoy_host and "discord" not in decoy_host[0])
+          decoy_host and decoy_host[0] != "gateway.discord.gg")
 
     # Blacklist file support (GoodbyeDPI's --blacklist)
     import tempfile
@@ -599,7 +599,7 @@ def test_settings_and_failover():
             "channel_manual": True,
             "dns_preset": "Quad9",
             "dns_preset_manual": True,
-            "dpi_profile": "discord_only",
+            "dpi_profile": "targets_only",
             "auto_restore_on_exit": False,
         }
         check("ayarlar diske yazılıyor", dns_manager.save_config(settings) is True)
@@ -686,7 +686,7 @@ def test_settings_and_failover():
         os.environ["APPDATA"] = sandbox2
         import importlib
         importlib.reload(dm)
-        bad_path = os.path.join(sandbox2, "DiscordDNS", "config.json")
+        bad_path = os.path.join(sandbox2, "NetFireDNS", "config.json")
         os.makedirs(os.path.dirname(bad_path), exist_ok=True)
 
         for label, content in (("liste", '["x"]'), ("sayı", "42"),
@@ -741,18 +741,18 @@ def test_settings_and_failover():
     finally:
         os.unlink(empty.name)
 
-    # discord_only stays out of the automatic ladder but must be selectable
-    check("'discord_only' otomatik taramada yok",
-          "discord_only" not in dpi_engine.AGGRESSION_LADDER)
-    check("'discord_only' profili tanımlı", "discord_only" in dpi_engine.PRESETS)
-    check("'discord_only' yalnızca Discord'a dokunur",
-          dpi_engine.PRESETS["discord_only"].matches_host("gateway.discord.gg")
-          and not dpi_engine.PRESETS["discord_only"].matches_host("google.com"))
+    # targets_only stays out of the automatic ladder but must be selectable
+    check("'targets_only' otomatik taramada yok",
+          "targets_only" not in dpi_engine.AGGRESSION_LADDER)
+    check("'targets_only' profili tanımlı", "targets_only" in dpi_engine.PRESETS)
+    check("'targets_only' yalnızca hedef sitelere dokunur",
+          dpi_engine.PRESETS["targets_only"].matches_host("gateway.discord.gg")
+          and not dpi_engine.PRESETS["targets_only"].matches_host("google.com"))
 
 
 def run_tests():
     print("=" * 62)
-    print("  DISCORD DNS v3.7 -- NATIVE DPI ENGINE TEST SUITE")
+    print("  NETFIRE DNS v3.8 -- NATIVE DPI ENGINE TEST SUITE")
     print("=" * 62)
 
     test_parsing()

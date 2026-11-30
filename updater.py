@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Update Checker
+NetFire DNS v3.8 — Update Checker
 Asks GitHub whether a newer release has been published. It never downloads or
 runs anything: when an update exists the interface only offers to open the
 release page, and the user installs it themselves.
@@ -67,7 +67,7 @@ def interpret(payload: dict) -> UpdateInfo:
 
 def check_for_update(timeout: float = TIMEOUT_S) -> UpdateInfo:
     request = urllib.request.Request(API_URL, headers={
-        "User-Agent": "DiscordDNS-UpdateCheck",
+        "User-Agent": "NetFireDNS-UpdateCheck",
         "Accept": "application/vnd.github+json",
     })
     try:

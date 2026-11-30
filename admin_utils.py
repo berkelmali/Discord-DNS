@@ -11,7 +11,7 @@ def is_admin():
         return False
 
 _INSTANCE_MUTEX = None
-_MUTEX_NAME = "Global\\DiscordDNS_SingleInstance"
+_MUTEX_NAME = "Global\\NetFireDNS_SingleInstance"
 
 
 def claim_single_instance(wait_seconds: float = 3.0) -> bool:

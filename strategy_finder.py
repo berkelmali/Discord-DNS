@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Automatic Strategy Finder
+NetFire DNS v3.8 — Automatic Strategy Finder
 Works out which bypass profile actually works on *this* line, by measuring
 instead of guessing.
 

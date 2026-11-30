@@ -1,6 +1,6 @@
 """
-Discord DNS v3.7 — Multi-DNS Speed Benchmark Engine
-Concurrently measures DNS resolution latency to Discord domain endpoints (discord.com)
+NetFire DNS v3.8 — Multi-DNS Speed Benchmark Engine
+Concurrently measures DNS resolution latency to the target domain (discord.com)
 across top DNS providers using direct socket DNS queries.
 """
 

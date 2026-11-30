@@ -1,15 +1,15 @@
 """
-Discord DNS v3.7 — Heartbeat Guard (Smart Failover)
-Background daemon thread that monitors Discord connectivity every N seconds.
+NetFire DNS v3.8 — Heartbeat Guard (Smart Failover)
+Background daemon thread that monitors target connectivity every N seconds.
 If consecutive failures exceed the threshold, it triggers an automatic DNS failover
-to the next available preset without interrupting an active Discord voice session.
+to the next available preset without interrupting an active voice session.
 """
 
 import threading
 import logging
 from typing import Callable, Optional
 
-import discord_checker
+import connection_checker
 import dns_manager
 import doh_proxy
 
@@ -21,7 +21,7 @@ logger = logging.getLogger("HeartbeatGuard")
 HEARTBEAT_INTERVAL_S: int = 25
 
 # Seconds between checks while protection is on. Detection used to take two
-# 25-second cycles — roughly 50 seconds of broken Discord before anything
+# 25-second cycles — roughly 50 seconds of broken connectivity before anything
 # reacted. Checking more often only while we are actually protecting keeps the
 # idle cost unchanged.
 ACTIVE_INTERVAL_S: int = 10
@@ -48,7 +48,7 @@ FAILOVER_CHAIN: list[str] = ["Cloudflare", "Google", "Quad9",
 
 class HeartbeatGuard:
     """
-    Monitors Discord connectivity in the background and performs automatic
+    Monitors target connectivity in the background and performs automatic
     DNS failover when the current preset becomes unreliable.
 
     Usage:
@@ -177,7 +177,7 @@ class HeartbeatGuard:
 
     def probe(self) -> dict:
         """
-        Decide whether Discord is genuinely reachable.
+        Decide whether the target is genuinely reachable.
 
         A bare TCP connect is not an answer to that question, and measurement
         showed it wrong in both directions on Turkish lines: where DNS is
@@ -197,12 +197,12 @@ class HeartbeatGuard:
             }
         except Exception as e:
             logger.debug("TLS sondası kullanılamadı (%s), TCP kontrolüne dönülüyor", e)
-            fallback = discord_checker.heartbeat_ping()
+            fallback = connection_checker.heartbeat_ping()
             fallback.setdefault("diagnosis", "TCP kontrolü")
             return fallback
 
     def _tick(self):
-        """Single heartbeat tick: check Discord and decide whether to failover."""
+        """Single heartbeat tick: check the target and decide whether to failover."""
         result = self.probe()
         self.last_diagnosis = result.get("diagnosis", "")
 
@@ -243,7 +243,7 @@ class HeartbeatGuard:
         # Avoid looping back to the same preset if all have been tried
         if next_index == 0 and self.current_preset_index == len(self.chain) - 1:
             self.on_status_change("all_failed", {
-                "message": "Tüm DNS profilleri denendi, Discord hâlâ erişilemiyor. İSS engeli olabilir."
+                "message": "Tüm DNS profilleri denendi, hedef hâlâ erişilemiyor. İSS engeli olabilir."
             })
             logger.error("All DNS presets exhausted — ISP block suspected.")
             self.consecutive_failures = 0

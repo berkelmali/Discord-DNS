@@ -1,6 +1,6 @@
 """
-Discord DNS v3.7 — Premium GUI
-CustomTkinter dark-mode interface with Discord-native design language.
+NetFire DNS v3.8 — Premium GUI
+CustomTkinter dark-mode interface.
 Features: DNS preset switcher, Voice Region Ping Matrix, Heartbeat Guard,
           System Tray minimization, auto DNS restore on exit.
 """
@@ -44,7 +44,7 @@ import signal
 
 import dns_manager
 import version
-import discord_checker
+import connection_checker
 import admin_utils
 import heartbeat_guard
 import dns_benchmark
@@ -63,7 +63,7 @@ import webbrowser
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
 
-# Premium dark palette — inspired by Discord's native dark theme
+# Premium dark palette — fire accent
 BG           = "#0E0F13"     # App background
 PANEL        = "#141620"     # Card background
 PANEL_HOVER  = "#1A1D2B"     # Card hover
@@ -71,10 +71,10 @@ SURFACE      = "#1C1F2E"     # Elevated surface (inputs, inner cards)
 BORDER       = "#262A3A"     # Subtle borders
 BORDER_GLOW  = "#3B3F54"     # Lighter border for focus
 
-BLURPLE      = "#5865F2"     # Discord Blurple primary
-BLURPLE_DIM  = "#4752C4"     # Blurple dimmed/hover
-BLURPLE_GLOW = "#7983F5"     # Blurple glow/light
-BLURPLE_BG   = "#12142D"     # Blurple-tinted surface
+ACCENT      = "#E8590C"     # Fire orange primary
+ACCENT_DIM  = "#B9460A"     # Accent dimmed/hover
+ACCENT_GLOW = "#FF8A4C"     # Accent glow/light
+ACCENT_BG   = "#2A1409"     # Accent-tinted surface
 
 CYAN         = "#00D4FF"     # Neon accent (console, highlights)
 CYAN_DIM     = "#0099BB"     # Cyan hover
@@ -114,7 +114,7 @@ FONT_BTN     = ("Segoe UI Variable", 14)            # Button text
 # ─── Tray Icon ────────────────────────────────────────────────────────────────────
 
 def _load_tray_icon(size: int = 128):
-    """Load Wumpus PNG for tray with high resolution, fallback to generated icon."""
+    """Load the app icon PNG for tray with high resolution, fallback to generated icon."""
     if os.path.exists(PNG_PATH):
         try:
             return Image.open(PNG_PATH).convert("RGBA").resize((size, size), Image.LANCZOS)
@@ -123,7 +123,7 @@ def _load_tray_icon(size: int = 128):
     # Fallback
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([2, 2, size-2, size-2], radius=size//4, fill="#5865F2")
+    d.rounded_rectangle([2, 2, size-2, size-2], radius=size//4, fill="#E8590C")
     d.polygon([(size*0.5, size*0.2), (size*0.3, size*0.55), (size*0.5, size*0.55),
                (size*0.45, size*0.8), (size*0.7, size*0.45), (size*0.5, size*0.45)], fill="#FFF")
     return img
@@ -133,7 +133,7 @@ def _load_tray_icon(size: int = 128):
 #  MAIN APPLICATION
 # ═══════════════════════════════════════════════════════════════════════════════════
 
-class DiscordDNSApp(ctk.CTk):
+class NetFireDNSApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
@@ -202,7 +202,7 @@ class DiscordDNSApp(ctk.CTk):
         # Tray
         self._tray_icon           = None
 
-        # Wumpus logo TkImage reference (keep alive to prevent GC)
+        # Header logo TkImage reference (keep alive to prevent GC)
         self._logo_image          = None
 
         # Build
@@ -278,7 +278,7 @@ class DiscordDNSApp(ctk.CTk):
         frame.grid(row=row, column=0, sticky="ew", padx=22, pady=(20, 8))
         frame.grid_columnconfigure(1, weight=1)
 
-        # Wumpus Logo (left side - Ultra-HD Lanczos Crisp CTkImage)
+        # App logo (left side - Ultra-HD Lanczos Crisp CTkImage)
         mini_logo_path = os.path.join(ASSETS_DIR, "app_logo_mini.png")
         if not os.path.exists(mini_logo_path):
             mini_logo_path = PNG_PATH
@@ -301,7 +301,7 @@ class DiscordDNSApp(ctk.CTk):
         title_frame.grid(row=0, column=1, sticky="sw", padx=0, pady=(20, 0))
 
         ctk.CTkLabel(
-            title_frame, text="Discord DNS",
+            title_frame, text="NetFire DNS",
             font=ctk.CTkFont(family="Segoe UI Variable Display", size=28, weight="bold"),
             text_color=TEXT
         ).pack(side="left")
@@ -309,7 +309,7 @@ class DiscordDNSApp(ctk.CTk):
         version_badge = ctk.CTkLabel(
             title_frame, text=f"v{version.APP_VERSION.rsplit('.', 1)[0]}",
             font=ctk.CTkFont(family="Segoe UI Variable", size=11, weight="bold"),
-            fg_color=BLURPLE, text_color="#FFFFFF",
+            fg_color=ACCENT, text_color="#FFFFFF",
             corner_radius=6, padx=8, pady=2
         )
         version_badge.pack(side="left", padx=(10, 0), pady=(6, 0))
@@ -363,7 +363,7 @@ class DiscordDNSApp(ctk.CTk):
     # ── DNS BANNER & ISP DETECTOR ──────────────────────────────────────────────────
 
     def _build_dns_banner(self, parent, row):
-        frame = ctk.CTkFrame(parent, fg_color=BLURPLE_BG, corner_radius=14,
+        frame = ctk.CTkFrame(parent, fg_color=ACCENT_BG, corner_radius=14,
                               border_width=1, border_color="#2A2F60")
         frame.grid(row=row, column=0, sticky="ew", padx=22, pady=6)
         frame.grid_columnconfigure(0, weight=1)
@@ -376,9 +376,9 @@ class DiscordDNSApp(ctk.CTk):
 
         ctk.CTkLabel(
             top_r,
-            text="⭐  Önerilen  ·  Cloudflare (Discord Optimize)",
+            text="⭐  Önerilen  ·  Cloudflare (Hız Optimize)",
             font=ctk.CTkFont(family="Segoe UI Variable", size=13, weight="bold"),
-            text_color=BLURPLE_GLOW
+            text_color=ACCENT_GLOW
         ).pack(side="left", anchor="w")
 
         # ISP Status Label
@@ -574,7 +574,7 @@ class DiscordDNSApp(ctk.CTk):
         if self._tray_icon:
             try:
                 self._tray_icon.notify(f"{info.latest} yayınlandı — indirmek için uygulamadaki "
-                                       "güncelleme düğmesine basın.", "Discord DNS güncellemesi")
+                                       "güncelleme düğmesine basın.", "NetFire DNS güncellemesi")
             except Exception:
                 pass
 
@@ -647,7 +647,7 @@ class DiscordDNSApp(ctk.CTk):
         )
         self.dns_timer_lbl.pack(anchor="w", pady=(4, 0))
 
-        # Discord Card
+        # Target connection card
         self.disc_card = ctk.CTkFrame(frame, fg_color=PANEL, corner_radius=16,
                                        border_width=1, border_color=BORDER)
         self.disc_card.grid(row=0, column=1, sticky="nsew", padx=(5, 0))
@@ -660,7 +660,7 @@ class DiscordDNSApp(ctk.CTk):
         self.disc_icon_lbl.pack(anchor="w")
 
         self.disc_title_lbl = ctk.CTkLabel(
-            inner_disc, text="Discord Bağlantısı",
+            inner_disc, text="Hedef Bağlantısı",
             font=ctk.CTkFont(family="Segoe UI Variable", size=16, weight="bold"),
             text_color=TEXT
         )
@@ -763,7 +763,7 @@ class DiscordDNSApp(ctk.CTk):
         self.bench_btn = ctk.CTkButton(
             top, text="⚡  En Hızlı DNS'i Bul & Seç",
             font=ctk.CTkFont(family="Segoe UI Variable", size=11, weight="bold"),
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             height=32, corner_radius=8,
             command=self._start_dns_benchmark
         )
@@ -819,7 +819,7 @@ class DiscordDNSApp(ctk.CTk):
             chan_frame,
             values=["🟢 Kanal 1: Standart", "🔒 Kanal 2: DoH Şifreli", "⚡ Kanal 3: DPI Bypass"],
             command=self.on_channel_change,
-            fg_color=SURFACE, selected_color=BLURPLE, selected_hover_color=BLURPLE_DIM,
+            fg_color=SURFACE, selected_color=ACCENT, selected_hover_color=ACCENT_DIM,
             unselected_color=PANEL, unselected_hover_color=SURFACE,
             font=ctk.CTkFont(family="Segoe UI Variable", size=11, weight="bold"),
             height=36, corner_radius=10
@@ -887,13 +887,13 @@ class DiscordDNSApp(ctk.CTk):
 
         self.profile_dropdown = ctk.CTkOptionMenu(
             sel,
-            # discord_only is deliberately outside the aggression ladder — the
-            # scan should not pick a Discord-only profile on its own — but it
+            # targets_only is deliberately outside the aggression ladder — the
+            # scan should not pick a targets-only profile on its own — but it
             # still belongs in the menu for people who want the engine to leave
             # the rest of their traffic completely untouched.
             values=["Otomatik (İSS'ye göre)"] + [
                 dpi_engine.PRESETS[name].name
-                for name in list(dpi_engine.AGGRESSION_LADDER) + ["discord_only"]
+                for name in list(dpi_engine.AGGRESSION_LADDER) + ["targets_only"]
             ],
             command=self.on_profile_change,
             fg_color=SURFACE, button_color=BORDER,
@@ -937,7 +937,7 @@ class DiscordDNSApp(ctk.CTk):
             text="⚡  BAĞLAN",
             font=ctk.CTkFont(family="Segoe UI Variable", size=15, weight="bold"),
             height=52, corner_radius=12,
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             border_width=0,
             command=self.toggle_dns
         )
@@ -969,7 +969,7 @@ class DiscordDNSApp(ctk.CTk):
             variable=self.doh_enabled_var,
             font=ctk.CTkFont(family="Segoe UI Variable", size=11),
             text_color=CYAN,
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             checkmark_color="#FFF", border_color=BORDER,
             corner_radius=6
         )
@@ -977,12 +977,12 @@ class DiscordDNSApp(ctk.CTk):
 
         self.voice_chk = ctk.CTkCheckBox(
             frame,
-            text="🎙 Sesli sohbet koruması (deneysel — Kanal 3, Discord ses UDP)",
+            text="🎙 Sesli sohbet koruması (deneysel — Kanal 3, ses UDP)",
             variable=self.voice_var,
             command=self.toggle_voice,
             font=ctk.CTkFont(family="Segoe UI Variable", size=11),
             text_color=TEXT_DIM,
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             checkmark_color="#FFF", border_color=BORDER,
             corner_radius=6
         )
@@ -995,7 +995,7 @@ class DiscordDNSApp(ctk.CTk):
             command=self.toggle_autostart,
             font=ctk.CTkFont(family="Segoe UI Variable", size=11),
             text_color=TEXT_DIM,
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             checkmark_color="#FFF", border_color=BORDER,
             corner_radius=6
         )
@@ -1008,7 +1008,7 @@ class DiscordDNSApp(ctk.CTk):
             command=self.toggle_auto_connect,
             font=ctk.CTkFont(family="Segoe UI Variable", size=11),
             text_color=TEXT_DIM,
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             checkmark_color="#FFF", border_color=BORDER,
             corner_radius=6
         )
@@ -1086,7 +1086,7 @@ class DiscordDNSApp(ctk.CTk):
         self.hb_preset = ctk.CTkLabel(
             strip, text="Cloudflare",
             font=ctk.CTkFont(family="Segoe UI Variable", size=11, weight="bold"),
-            text_color=BLURPLE
+            text_color=ACCENT
         )
         self.hb_preset.grid(row=0, column=3, padx=14, pady=12, sticky="e")
 
@@ -1113,7 +1113,7 @@ class DiscordDNSApp(ctk.CTk):
         self.region_scan_btn = ctk.CTkButton(
             top, text="Tara",
             font=ctk.CTkFont(family="Segoe UI Variable", size=11, weight="bold"),
-            fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+            fg_color=ACCENT, hover_color=ACCENT_DIM,
             height=30, width=72, corner_radius=8,
             command=self._start_region_scan
         )
@@ -1126,7 +1126,7 @@ class DiscordDNSApp(ctk.CTk):
             grid.grid_columnconfigure(c, weight=1)
 
         self._region_widgets = {}
-        regions = list(discord_checker.VOICE_REGIONS.keys())
+        regions = list(connection_checker.VOICE_REGIONS.keys())
 
         for i, label in enumerate(regions):
             r, c = i // 5, i % 5
@@ -1287,7 +1287,7 @@ class DiscordDNSApp(ctk.CTk):
             pystray.Menu.SEPARATOR,
             TrayItem("Çıkış",                  self._tray_exit),
         )
-        self._tray_icon = pystray.Icon("DiscordDNS", img, f"{version.APP_TITLE} — Koruma kapalı", menu)
+        self._tray_icon = pystray.Icon("NetFireDNS", img, f"{version.APP_TITLE} — Koruma kapalı", menu)
         threading.Thread(target=self._tray_icon.run, daemon=True).start()
         self._refresh_tray_tooltip()
 
@@ -1345,7 +1345,7 @@ class DiscordDNSApp(ctk.CTk):
                 self._tray_icon.notify(
                     "Uygulama tepside çalışmaya devam ediyor. DNS ayarlarınız hâlâ "
                     "yönetiliyor — tamamen kapatmak için tepsi menüsünden Çıkış'ı seçin.",
-                    "Discord DNS arka planda"
+                    "NetFire DNS arka planda"
                 )
             except Exception:
                 pass
@@ -1440,7 +1440,7 @@ class DiscordDNSApp(ctk.CTk):
         threading.Thread(target=self._do_region_scan, daemon=True).start()
 
     def _do_region_scan(self):
-        results = discord_checker.check_voice_regions()
+        results = connection_checker.check_voice_regions()
         self._ui(self._apply_regions, results)
 
     def _apply_regions(self, results):
@@ -1449,7 +1449,7 @@ class DiscordDNSApp(ctk.CTk):
                 continue
             ms = info.get("ms", -1)
             ok = info.get("ok", False)
-            color = discord_checker.ping_color(ms)
+            color = connection_checker.ping_color(ms)
             self._region_widgets[label]["ping"].configure(
                 text=f"{ms}ms" if ok else "✗",
                 text_color=color
@@ -1702,12 +1702,12 @@ class DiscordDNSApp(ctk.CTk):
         self._save_settings()
 
     def toggle_voice(self):
-        """Experimental Discord voice (UDP) protection for Kanal 3."""
+        """Experimental voice chat (UDP) protection for Kanal 3."""
         enabled = bool(self.voice_var.get())
         dpi_engine.set_user_options(udp_voice=enabled)
         self._save_settings()
         if enabled:
-            self.log("🎙 Sesli sohbet koruması açık (deneysel) — Kanal 3'te Discord ses "
+            self.log("🎙 Sesli sohbet koruması açık (deneysel) — Kanal 3'te ses "
                      "sunucularına giden ilk UDP paketlerinin önüne sahte paket eklenir.")
         else:
             self.log("🎙 Sesli sohbet koruması kapalı.")
@@ -1996,7 +1996,7 @@ class DiscordDNSApp(ctk.CTk):
         """Drive the button and the status text from one place, like a VPN client."""
         self.connection_state = state
         appearance = {
-            "disconnected":  ("⚡  BAĞLAN", BLURPLE, BLURPLE_DIM, "normal"),
+            "disconnected":  ("⚡  BAĞLAN", ACCENT, ACCENT_DIM, "normal"),
             "connecting":    ("⏳  BAĞLANILIYOR…", GOLD, GOLD, "disabled"),
             "connected":     ("⏹  BAĞLANTIYI KES", RED, RED_DIM, "normal"),
             "disconnecting": ("⏳  KAPATILIYOR…", GOLD, GOLD, "disabled"),
@@ -2041,7 +2041,7 @@ class DiscordDNSApp(ctk.CTk):
 
     def _do_refresh(self):
         dns  = dns_manager.get_current_dns(self.selected_adapter)
-        disc = discord_checker.check_discord_connection()
+        disc = connection_checker.check_target_connection()
         self._ui(self._apply_refresh, dns, disc)
 
     def _apply_refresh(self, dns, disc):
@@ -2085,13 +2085,13 @@ class DiscordDNSApp(ctk.CTk):
             self.dns_title_lbl.configure(text="Özel DNS", text_color=GOLD)
             self.dns_desc_lbl.configure(text=v4[:35])
 
-        # Discord card
+        # Target connection card
         if disc.get("accessible"):
             ping = disc.get("ping_ms", -1)
             self.disc_card.configure(fg_color="#0D1F15", border_color="#1A4D2E")
             self.disc_icon_lbl.configure(text="💬")
             self.disc_title_lbl.configure(text=f"Erişilebilir  ·  {ping}ms", text_color=GREEN)
-            self.disc_desc_lbl.configure(text="Discord sunucularıyla bağlantı başarılı.")
+            self.disc_desc_lbl.configure(text="Hedef sunucularla bağlantı başarılı.")
             self.bar_led.configure(text_color=GREEN)
             disc_short = f"OK ({ping}ms)"
         else:
@@ -2103,7 +2103,7 @@ class DiscordDNSApp(ctk.CTk):
             disc_short = "Kapalı"
 
         self.bar_text.configure(
-            text=f"{preset}  ·  Discord {disc_short}  ·  {self.selected_adapter}  ·  {self._engine_summary()}  ·  {now}"
+            text=f"{preset}  ·  Hedef {disc_short}  ·  {self.selected_adapter}  ·  {self._engine_summary()}  ·  {now}"
         )
         self._sync_action_button()
 
@@ -2246,18 +2246,18 @@ class DiscordDNSApp(ctk.CTk):
             ("🆕 v3.7'de neler yeni?",
              "• Sıra Örtüşmesi profili: İlk TLS parçasının önüne sahte bir el sıkışma eklenir; DPI kutusu sahte alan "
              "adını okurken sunucu gerçeğini birleştirir. Durum takipli DPI'lara karşı yeni bir seçenek.\n\n"
-             "• 🎙 Sesli sohbet koruması (deneysel): Kanal 3'te Discord ses sunucularına giden ilk UDP paketlerinin "
+             "• 🎙 Sesli sohbet koruması (deneysel): Kanal 3'te sesli sohbet sunucularına giden ilk UDP paketlerinin "
              "önüne sahte paketler eklenir. Sesli kanala bağlanamıyorsanız açın; varsayılan olarak kapalıdır.\n\n"
              "• 🧠 Ağ hafızası: Bir ağda doğrulanmış bağlantı kurulduğunda kanal ve profil o ağ için hatırlanır. Aynı "
              "ağa döndüğünüzde uygulama oradan başlar; elle yaptığınız seçimler her zaman önceliklidir.\n\n"
              "• 🕵 DNS sızıntı testi: Sorgularınızı gerçekte kimin yanıtladığını ve tarayıcılarınızın kendi şifreli "
              "DNS'ini kullanıp kullanmadığını gösterir.\n\n"
-             "• Discord alan adı listesi 21 alan adına genişletildi (yalnızca Discord profili için).\n\n"
+             "• Hedef alan adı listesi 21 alan adına genişletildi (yalnızca hedef siteler profili için).\n\n"
              "• Güncelleme bildirimi: Yeni sürüm yayınlandığında başlıkta bir düğme belirir. Uygulama kendiliğinden "
              "hiçbir şey indirmez."),
 
             ("🔌 'BAĞLAN' ve 'BAĞLANTIYI KES' tam olarak ne yapar?",
-             "BAĞLAN yalnızca ayar uygulamaz — uyguladıktan sonra Discord sunucularına gerçek bir şifreli bağlantı açıp sınar. "
+             "BAĞLAN yalnızca ayar uygulamaz — uyguladıktan sonra hedef sunuculara gerçek bir şifreli bağlantı açıp sınar. "
              "Hâlâ engelliyse çalışan bir yöntem bulana kadar stratejileri tek tek dener ve ancak ölçtüğü bir başarıdan sonra "
              "'BAĞLI' der. Bulamazsa nedenini günlüğe yazar, butonu 'ENGEL AŞILAMADI' durumunda bırakır; size asla sahte bir "
              "'bağlandı' göstermez.\n\n"
@@ -2288,7 +2288,7 @@ class DiscordDNSApp(ctk.CTk):
              "seçer. Bir şey çalışmıyorsa ilk başvuracağınız düğme budur.\n\n"
              "• DPI Profili menüsü: 'Otomatik' bırakabilir ya da elle seçebilirsiniz. Türk Telekom / Avea hattında ölçümle "
              "doğrulanan yöntem 'Durum Takipli DPI' profilidir.\n\n"
-             "• Yalnızca Discord'a dokunsun: %APPDATA%\\DiscordDNS\\blacklist.txt dosyasına satır satır alan adı yazarsanız "
+             "• Yalnızca belirli sitelere dokunsun: %APPDATA%\\NetFireDNS\\blacklist.txt dosyasına satır satır alan adı yazarsanız "
              "motor sadece onlara dokunur, diğer trafiğinize hiç karışmaz.\n\n"
              "• Otomatik toparlama: Bağlıyken İSS davranışını değiştirirse uygulama kendi kendine çalışan yeni bir strateji "
              "arar ve ona geçer; sizin bir şey yapmanız gerekmez.\n\n"
@@ -2308,15 +2308,15 @@ class DiscordDNSApp(ctk.CTk):
              "Uygulama zorla kapatılırsa diye iki güvenlik ağı vardır: ikincil DNS olarak Cloudflare yazılır, böylece "
              "internetiniz kesilmez; ve uygulama bir sonraki açılışında DNS'i otomatik moda geri alır. Ağ sürücüsü, son "
              "bağlantı kapandığında Windows tarafından kaldırılır.\n\n"
-             "Ağ hafızası yalnızca bu bilgisayarda, %APPDATA%\\DiscordDNS\\networks.json dosyasında tutulur ve ağı "
+             "Ağ hafızası yalnızca bu bilgisayarda, %APPDATA%\\NetFireDNS\\networks.json dosyasında tutulur ve ağı "
              "kısaltılmış bir parmak iziyle tanır. Silmek için tepsi menüsünden 'Bu Ağın Hafızasını Sil'i seçin."),
 
             ("📜 Lisans & Telif Bilgisi",
-             "Geliştirici: Berk Elmalı (https://github.com/berkelmali/Discord-DNS)\n"
+             "Geliştirici: Berk Elmalı (https://github.com/berkelmali/NetFire-DNS)\n"
              "Bu proje açık kaynak kodludur. Kodları kullanan veya yeniden dağıtan herkes geliştirici atıf şartını "
              "korumakla yükümlüdür.\n\n"
-             "İlham alınan açık kaynak projeler: GoodbyeDPI (ValdikSS, Apache-2.0), zapret (bol-van, MIT) ve "
-             "zapret-discord-youtube (Flowseal, MIT). Bu projelerin kodu kullanılmamıştır; teknikler bağımsız olarak "
+             "İlham alınan açık kaynak projeler: GoodbyeDPI (ValdikSS, Apache-2.0) ve zapret (bol-van, MIT). "
+             "Bu projelerin kodu kullanılmamıştır; teknikler bağımsız olarak "
              "yeniden yazılmıştır.")
         ]
 
@@ -2327,7 +2327,7 @@ class DiscordDNSApp(ctk.CTk):
             ctk.CTkLabel(
                 sec_frame, text=title,
                 font=ctk.CTkFont(family="Segoe UI Variable", size=13, weight="bold"),
-                text_color="#5865F2"
+                text_color="#E8590C"
             ).pack(anchor="w", padx=14, pady=(10, 4))
 
             ctk.CTkLabel(
@@ -2340,7 +2340,7 @@ class DiscordDNSApp(ctk.CTk):
         ctk.CTkButton(
             dialog, text="Anladım, Kapat",
             font=ctk.CTkFont(family="Segoe UI Variable", size=12, weight="bold"),
-            fg_color="#5865F2", hover_color="#4752C4",
+            fg_color="#E8590C", hover_color="#B9460A",
             height=38, corner_radius=8,
             command=dialog.destroy
         ).pack(fill="x", padx=16, pady=12)
@@ -2366,7 +2366,7 @@ class DiscordDNSApp(ctk.CTk):
             desktop = os.path.join(os.path.expanduser("~"), "Desktop")
             file_path = filedialog.asksaveasfilename(
                 initialdir=desktop,
-                initialfile="discord_dns_system.log",
+                initialfile="netfire_dns_system.log",
                 defaultextension=".log",
                 filetypes=[("Log Files", "*.log"), ("Text Files", "*.txt"), ("All Files", "*.*")]
             )
@@ -2440,7 +2440,7 @@ class DiscordDNSApp(ctk.CTk):
 
     def _explain_failure_if_needed(self, disc):
         """
-        When Discord goes unreachable, say *why* instead of just showing a red
+        When the target goes unreachable, say *why* instead of just showing a red
         card. The check runs off the UI thread and only when the state actually
         changes, so a persistent outage does not spam the log every 30 seconds.
         """
@@ -2525,10 +2525,10 @@ class DiscordDNSApp(ctk.CTk):
         bar = ctk.CTkFrame(window, fg_color="transparent")
         bar.pack(fill="x", padx=18, pady=(6, 16))
 
-        def fill_discord():
+        def fill_targets():
             box.delete("1.0", "end")
-            listed = "\n".join(dpi_engine.PRESETS["discord_only"].hostnames)
-            box.insert("end", "# Yalnızca Discord\n" + listed + "\n")
+            listed = "\n".join(dpi_engine.PRESETS["targets_only"].hostnames)
+            box.insert("end", "# Hedef alan adları\n" + listed + "\n")
 
         def save():
             try:
@@ -2548,9 +2548,9 @@ class DiscordDNSApp(ctk.CTk):
                 self.log("↪ Değişikliğin geçerli olması için bağlantıyı kesip yeniden bağlanın.")
 
         ctk.CTkButton(bar, text="💾 Kaydet", command=save,
-                      fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+                      fg_color=ACCENT, hover_color=ACCENT_DIM,
                       height=32, corner_radius=8).pack(side="left")
-        ctk.CTkButton(bar, text="Discord alan adlarını doldur", command=fill_discord,
+        ctk.CTkButton(bar, text="Hedef alan adlarını doldur", command=fill_targets,
                       fg_color=SURFACE, hover_color=BORDER, text_color=TEXT_MUTED,
                       height=32, corner_radius=8).pack(side="left", padx=8)
         ctk.CTkButton(bar, text="Kapat", command=window.destroy,
@@ -2582,7 +2582,7 @@ class DiscordDNSApp(ctk.CTk):
             self.log("📋 Tanılama raporu panoya kopyalandı.")
 
         ctk.CTkButton(bar, text="📋 Panoya Kopyala", command=copy_report,
-                      fg_color=BLURPLE, hover_color=BLURPLE_DIM,
+                      fg_color=ACCENT, hover_color=ACCENT_DIM,
                       height=32, corner_radius=8).pack(side="left")
         ctk.CTkButton(bar, text="Kapat", command=window.destroy,
                       fg_color=SURFACE, hover_color=BORDER, text_color=TEXT_MUTED,
@@ -2791,7 +2791,7 @@ class DiscordDNSApp(ctk.CTk):
 # ─── Entry ────────────────────────────────────────────────────────────────────────
 
 def main():
-    app = DiscordDNSApp()
+    app = NetFireDNSApp()
     app.mainloop()
 
 if __name__ == "__main__":

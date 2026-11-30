@@ -1,13 +1,13 @@
 <div align="center">
 
-# ⚡ Discord DNS v3.7 — Smart ISP & DPI Bypass Suite
+# ⚡ NetFire DNS v3.8 — Smart ISP & DPI Bypass Suite
 
-**Türkiye İSS Engellerini (Superonline, Türk Telekom, Vodafone, TürkNet) ve Discord Erişim Kısıtlamalarını Aşmak İçin Geliştirilmiş Akıllı Arayüz & Tünelleme Yazılımı**
+**Türkiye İSS Engellerini (Superonline, Türk Telekom, Vodafone, TürkNet) ve Erişim Kısıtlamalarını Aşmak İçin Geliştirilmiş Akıllı Arayüz & Tünelleme Yazılımı**
 
 ![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
 ![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11-0078D6?logo=windows)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
-![UI](https://img.shields.io/badge/UI-CustomTkinter-5865F2?logo=discord)
+![UI](https://img.shields.io/badge/UI-CustomTkinter-E8590C)
 ![DPI Bypass](https://img.shields.io/badge/DPI_Engine-Native_WinDivert_%2B_Local_DoH-orange)
 
 </div>
@@ -16,7 +16,7 @@
 
 ## 📌 Hakkında
 
-**Discord DNS v3.7**, Türkiye'deki internet servis sağlayıcılarının (İSS) Discord ve benzeri platformlara uyguladığı **DNS Hijacking**, **SNI Blocking** ve **DPI (Derin Paket İnceleme)** engellerini tek tıkla aşmak için tasarlanmış gelişmiş bir açık kaynaklı Windows uygulamasıdır.
+**NetFire DNS v3.8**, Türkiye'deki internet servis sağlayıcılarının (İSS) çeşitli platformlara uyguladığı **DNS Hijacking**, **SNI Blocking** ve **DPI (Derin Paket İnceleme)** engellerini tek tıkla aşmak için tasarlanmış gelişmiş bir açık kaynaklı Windows uygulamasıdır.
 
 Uygulama; **TürkNet** kullanıcılarından **Superonline Fiber** ve **Türk Telekom** altyapısındaki ağır engellemelere kadar tüm senaryolarda bağlantınızı otomatik tespit eder ve en uygun bypass kanalını sunar.
 
@@ -44,8 +44,8 @@ Uygulama; **TürkNet** kullanıcılarından **Superonline Fiber** ve **Türk Tel
 - Yerel DPI motoru ve DoH çözümleyici durdurulur; WinDivert sürücüsü son tanıtıcı kapandığında kendini sistemden kaldırır.
 
 ### 💓 5. Heartbeat Guard (Kesintisiz Sesli Sohbet Failover)
-- Discord sunucuları ile bağlantınızı 25 saniyede bir kontrol eder.
-- Bağlantı kalitesi düştüğünde veya İSS kesintisi yaşandığında aktif Discord sesli görüşmenizi koparmadan otomatik olarak bir sonraki en hızlı DNS'e geçiş yapar (Smart Failover).
+- Hedef sunucularla bağlantınızı 25 saniyede bir kontrol eder.
+- Bağlantı kalitesi düştüğünde veya İSS kesintisi yaşandığında aktif sesli görüşmenizi koparmadan otomatik olarak bir sonraki en hızlı DNS'e geçiş yapar (Smart Failover).
 
 ### ⚡ 6. Multi-DNS Hız Testi (DNS Jumper)
 - Tüm popüler DNS sağlayıcılarının gecikme sürelerini (ping/ms) milisaniye hassasiyetinde ölçer ve bölgenizdeki en hızlı DNS'i otomatik olarak seçer.
@@ -71,10 +71,10 @@ Uygulama; **TürkNet** kullanıcılarından **Superonline Fiber** ve **Türk Tel
 İlk TLS parçası, gerçek başlangıcından **568 bayt geriden** gönderilir ve aradaki boşluk zararsız bir alan adı (`www.google.com`) taşıyan sahte bir ClientHello ile doldurulur. Sunucu gerçek ilk baytı beklediği için öncesini atar ve yalnızca gerçek isteği birleştirir; akışı en erken sıra numarasından okuyan bir DPI kutusu ise sahte alan adını görür. Durum takipli (stateful) DPI'lara karşı strateji merdivenine yeni bir basamak olarak eklendi.
 
 ### 🎙 Sesli sohbet koruması (deneysel, varsayılan kapalı)
-Kanal 3'te, Discord ses sunucularının UDP portlarına (`50000-50100`, `19294-19344`) giden **her akışın ilk iki paketinin** önüne aynı boyutta sahte paketler eklenir. DPI bir UDP akışını ilk birkaç datagramdan sınıflandırır; kurulu bir görüşme bu korumadan hiçbir ek yük görmez. Sesli kanala bağlanamıyorsanız açın.
+Kanal 3'te, sesli sohbet sunucularının UDP portlarına (`50000-50100`, `19294-19344`) giden **her akışın ilk iki paketinin** önüne aynı boyutta sahte paketler eklenir. DPI bir UDP akışını ilk birkaç datagramdan sınıflandırır; kurulu bir görüşme bu korumadan hiçbir ek yük görmez. Sesli kanala bağlanamıyorsanız açın.
 
 ### 🧠 Ağ hafızası
-Bir ağda **doğrulanmış** bir bağlantı kurulduğunda kanal ve DPI profili o ağ için hatırlanır. Ağ; İSS'nin AS numarası, Wi-Fi adı (kablolu bağlantıda ağ kartı) ve ağ geçidinden üretilen **kısaltılmış bir parmak iziyle** tanınır. Kayıtlar yalnızca bu bilgisayarda, `%APPDATA%\DiscordDNS\networks.json` dosyasında tutulur. Elle yaptığınız kanal ve profil seçimleri her zaman önceliklidir; tepsi menüsündeki **Bu Ağın Hafızasını Sil** ile silinebilir.
+Bir ağda **doğrulanmış** bir bağlantı kurulduğunda kanal ve DPI profili o ağ için hatırlanır. Ağ; İSS'nin AS numarası, Wi-Fi adı (kablolu bağlantıda ağ kartı) ve ağ geçidinden üretilen **kısaltılmış bir parmak iziyle** tanınır. Kayıtlar yalnızca bu bilgisayarda, `%APPDATA%\NetFireDNS\networks.json` dosyasında tutulur. Elle yaptığınız kanal ve profil seçimleri her zaman önceliklidir; tepsi menüsündeki **Bu Ağın Hafızasını Sil** ile silinebilir.
 
 ### 🕵 DNS sızıntı testi & tarayıcı kontrolü
 - Sistem çözümleyicisi üzerinden `whoami.akamai.net` sorulur; Akamai'nin yetkili sunucusu, soruyu kimin sorduğunu yanıt olarak döndürür. Bu adres bilinen DNS sağlayıcılarıyla eşleştirilir: beklenen sağlayıcı (örneğin Cloudflare) yerine başka biri yanıtlıyorsa uygulama bunu **olası sızıntı** olarak bildirir.
@@ -89,8 +89,8 @@ Uygulama açıldıktan kısa süre sonra GitHub'daki son yayınlanmış sürüm�
 ### 🧭 Daha isabetli ağ kartı seçimi
 Ağ kartları artık Windows'un kendi yönlendirme tablosuna göre sıralanır: internete gerçekten çıkan kart başa gelir, Wi-Fi Direct ve Bluetooth gibi sanal kartlar elenir. Önceden bu sanal kartlar listenin başına geçebiliyor ve ağ otopilotu DNS'i yanlış karta uygulayabiliyordu.
 
-### 📋 Genişletilmiş Discord alan adı listesi
-Yalnızca Discord profili artık **21 alan adını** kapsar (`discord.media`, `discordcdn.com`, `discord.dev`, `dis.gd`, `discordsays.com`, ek yükleme deposu ve diğerleri). Liste DoH çözümlemesi ve sertifika alan adlarıyla doğrulandı.
+### 📋 Genişletilmiş hedef alan adı listesi
+Yalnızca hedef siteler profili artık **21 alan adını** kapsar (`discord.media`, `discordcdn.com`, `discord.dev`, `dis.gd`, `discordsays.com`, ek yükleme deposu ve diğerleri). Liste DoH çözümlemesi ve sertifika alan adlarıyla doğrulandı.
 
 ### 💾 Seçimler artık ekrana da yansıyor
 Kaydedilen kanal, DNS sağlayıcısı ve DPI profili önceden belleğe yükleniyor ama düğmeler her açılışta varsayılan değerleri gösteriyordu. Arayüz artık gerçekten kullanılacak ayarı gösterir.
@@ -126,7 +126,7 @@ Motor kapalıyken:  discord.com FAIL — SNI engeli, İSS bağlantıyı RST ile 
 
 **Durum takipli DPI için özel profiller:** Türk Telekom mobil (Avea) hattında yapılan ölçüm, oradaki DPI kutusunun TCP akışını **yeniden birleştirdiğini** gösterdi — parçalama tek başına yetmiyor. Bu kutulara karşı sahte paketin *doğru sıra numarasında* olması ve sunucuya varmadan **TTL ile ölmesi** gerekir (pencere dışı `badseq` sahte paketini durum takibi yapan DPI zaten yok sayar). `stateful` ve `stateful_fake_only` profilleri tam olarak bunu yapar; sunucu mesafesi henüz öğrenilmemişse sahte paket **hiç gönderilmez**, çünkü yanlış TTL gerçek el sıkışmasını bozardı.
 
-Ayrıca yalnızca Discord alan adlarına dokunan `discord_only` profili vardır.
+Ayrıca yalnızca hedef alan adlarına dokunan `targets_only` profili vardır.
 
 ### GoodbyeDPI ile karşılaştırma
 
@@ -144,11 +144,11 @@ Motor, GoodbyeDPI'nin HTTPS/SNI tekniklerinin tamamını kendi kodumuzla uygular
 | `-r` `Host:` → `hOsT:` | ✅ |
 | `-m` Host değerinde harf karıştırma | ✅ |
 | `-s` + `-a` boşluk taşıma | ✅ **çift olarak** (uzunluk korunur, TCP akışı bozulmaz) |
-| `--blacklist` alan adı listesi | ✅ `%APPDATA%\DiscordDNS\blacklist.txt` |
+| `--blacklist` alan adı listesi | ✅ `%APPDATA%\NetFireDNS\blacklist.txt` |
 | `--dns-addr` DNS yönlendirme | ✅ yerine şifreli yerel DoH çözümleyici |
 | `-k` HTTP isteğini N parçaya bölme | ➖ TLS bölme mevcut, HTTP için ayrı parçalama yok |
 | *(zapret)* `--dpi-desync-split-seqovl` sıra örtüşmesi | ✅ `seqovl` profili, sahte ClientHello deseniyle |
-| *(zapret)* UDP `fake` + `--dpi-desync-cutoff` | ✅ deneysel sesli sohbet koruması (Discord ses portları) |
+| *(zapret)* UDP `fake` + `--dpi-desync-cutoff` | ✅ deneysel sesli sohbet koruması (ses portları) |
 | Windows servisi olarak kurulum | ➖ uygulama açıkken çalışır |
 
 ### Performans
@@ -209,7 +209,7 @@ Tek buton, beş durum — ve her ikisi de **doğrulanır**:
 
 Kontrolün kendisi de değişti: eskiden yalnızca TCP bağlantısı kuruluyordu, bu da Türkiye hatlarında **iki yönde birden yanlış** sonuç veriyordu — DNS kaçırılan hatta bağlantı engel sunucusuna oturup "çalışıyor" diyordu, engel sunucusuna erişilemeyen hatta ise uygulamanın kendi şifreli yolu sorunsuz çalışırken "koptu" diyordu. Artık şifreli DNS ile çözülmüş gerçek adrese tam TLS el sıkışması yapılır ve başarısızlığın nedeni (SNI reseti / DNS kaçırma / zaman aşımı) günlüğe yazılır.
 
-**DPI profili seçici:** VPN'lerdeki sunucu listesi gibi; `Otomatik (İSS'ye göre)` bırakabilir ya da profillerden birini elle seçebilirsiniz — yalnızca Discord alan adlarına dokunan `Sadece Discord` profili dahil.
+**DPI profili seçici:** VPN'lerdeki sunucu listesi gibi; `Otomatik (İSS'ye göre)` bırakabilir ya da profillerden birini elle seçebilirsiniz — yalnızca hedef alan adlarına dokunan `Sadece Hedef Siteler` profili dahil.
 
 **Ayarlarınız hatırlanır.** Seçtiğiniz kanal, DNS sağlayıcısı, DPI profili ve ağ kartı bir sonraki açılışta hazır gelir. Elle yaptığınız seçimler, otomatik tespit ve hız testi tarafından **ezilmez** — uygulama ölçümü bildirir, kararı size bırakır.
 
@@ -217,7 +217,7 @@ Kontrolün kendisi de değişti: eskiden yalnızca TCP bağlantısı kuruluyordu
 
 **Açılışta otomatik bağlan.** İkinci bir kutucukla uygulama açılır açılmaz (İSS tespiti ve hız testi bittikten sonra) kendiliğinden bağlanır. İkisi birlikte, Windows servisi kurmadan "açılıştan itibaren koruma" davranışını verir.
 
-**Alan adı listesi artık uygulama içinden düzenlenir.** Günlük çubuğundaki `📝 Liste` düğmesi listeyi açar; `Discord alan adlarını doldur` ile tek tıkta hazırlanır. Liste boş bırakılırsa motor tüm trafiğe uygulanır.
+**Alan adı listesi artık uygulama içinden düzenlenir.** Günlük çubuğundaki `📝 Liste` düğmesi listeyi açar; `Hedef alan adlarını doldur` ile tek tıkta hazırlanır. Liste boş bırakılırsa motor tüm trafiğe uygulanır.
 
 **Yedekleme zinciri ölçüme göre sıralanır.** Heartbeat bir sağlayıcıda sorun görürse altı sağlayıcının hepsine geçebilir ve sıra, hız testinin ölçtüğü gecikmeye göre belirlenir — daha yavaş bir sağlayıcıya düşmez. (Önceden zincir üç sağlayıcıyla sınırlıydı ve uygulamanın kendi ölçtüğü en hızlı sağlayıcı bile dışarıda kalabiliyordu.)
 
@@ -250,7 +250,7 @@ Farklı IP + geçerli sertifika durumunu **CDN farkı** olarak ayırt eder, boş
 
 ### Kendi alan adı listeniz
 
-`%APPDATA%\DiscordDNS\blacklist.txt` dosyası oluşturursanız motor **yalnızca** oradaki alan adlarına dokunur, geri kalan tüm trafiğinize hiç karışmaz:
+`%APPDATA%\NetFireDNS\blacklist.txt` dosyası oluşturursanız motor **yalnızca** oradaki alan adlarına dokunur, geri kalan tüm trafiğinize hiç karışmaz:
 
 ```text
 # satır başına bir alan adı, # ile yorum
@@ -267,8 +267,8 @@ Uygulama açıkken Windows 11, **yeni tepsi simgelerini varsayılan olarak gizli
 
 Simgeyi kalıcı olarak görünür yapmak için iki yol var:
 
-1. Görev çubuğundaki `^` okuna tıklayıp **Discord DNS simgesini sürükleyip** görev çubuğuna bırakın, veya
-2. **Ayarlar → Kişiselleştirme → Görev çubuğu → Diğer sistem tepsisi simgeleri** yolundan Discord DNS'i açık konuma alın.
+1. Görev çubuğundaki `^` okuna tıklayıp **NetFire DNS simgesini sürükleyip** görev çubuğuna bırakın, veya
+2. **Ayarlar → Kişiselleştirme → Görev çubuğu → Diğer sistem tepsisi simgeleri** yolundan NetFire DNS'i açık konuma alın.
 
 Simgenin üzerine geldiğinizde durum canlı olarak yazar (`🔒 Şifreli DNS · ⚡ DPI motoru` gibi), böylece pencereyi açmadan korumanın aktif olduğunu görebilirsiniz.
 
@@ -316,8 +316,8 @@ Derlenmiş ve kuruluma ihtiyaç duymayan taşınabilir sürümü kullanmak için
 
 ```bash
 # 1. Depoyu klonlayın
-git clone https://github.com/berkelmali/Discord-DNS.git
-cd Discord-DNS
+git clone https://github.com/berkelmali/NetFire-DNS.git
+cd NetFire-DNS
 
 # 2. Bağımlılıkları yükleyin
 pip install -r requirements.txt
@@ -333,16 +333,16 @@ Uygulamayı tek bir taşınabilir `.exe` dosyası haline getirmek için:
 ```bash
 python build_exe.py
 ```
-Derlenmiş executable `dist/Discord_DNS_v3.exe` konumunda oluşturulacaktır (bu klasör sürüm kontrolüne dahil değildir).
+Derlenmiş executable `dist/NetFire_DNS.exe` konumunda oluşturulacaktır (bu klasör sürüm kontrolüne dahil değildir).
 
 ---
 
 ## 📂 Proje Mimarisi
 
 ```text
-Discord-DNS/
+NetFire-DNS/
 ├── main.py              # Uygulama giriş noktası (Auto UAC Admin Elevation)
-├── gui.py               # CustomTkinter Dark Mode Discord Arayüzü & Kanal Yönetimi
+├── gui.py               # CustomTkinter koyu tema arayüzü & kanal yönetimi
 ├── dns_manager.py       # PowerShell & netsh DNS okuma, yazma ve yerel çözümleyici yönlendirmesi
 ├── dpi_bypass.py        # İSS tespiti & motor seçimi (yerel motor / yedek goodbyedpi)
 ├── dpi_engine.py        # Yerel DPI bypass motoru (paket bölme, sahte paket, ters sıra)
@@ -355,7 +355,7 @@ Discord-DNS/
 ├── network_memory.py    # Ağ başına doğrulanmış ayar hafızası (yalnızca yerel)
 ├── updater.py           # GitHub sürüm denetimi (indirme yapmaz)
 ├── version.py           # Sürüm bilgisi için tek kaynak
-├── discord_checker.py   # Discord HTTP & Ses Bölgesi Ping ölçüm modülü
+├── connection_checker.py   # Hedef bağlantı & ses bölgesi ping ölçüm modülü
 ├── heartbeat_guard.py   # Kesintisiz bağlantı bekçi daemoni (Smart Failover)
 ├── dns_benchmark.py     # Multi-DNS ping & gecikme kıyaslama motoru
 ├── admin_utils.py       # Windows UAC Yönetici izni doğrulama & yükseltme
@@ -369,7 +369,7 @@ Discord-DNS/
 
 ## 🔒 Güvenlik & Antivirüs Uyarısı (False Positives)
 
-Uygulama, Windows ağ kartı DNS adreslerini düzenlemek ve **WinDivert 2.2** ağ sürücüsünü yüklemek için **Yönetici Yetkisi (Administrator Privileges)** gerektirir. Sürücü dosyaları `assets/windivert/` altında imzalı olarak gelir; çalışırken `%APPDATA%\DiscordDNS\bin\windivert\` klasörüne kopyalanır ve son tanıtıcı kapandığında Windows tarafından kaldırılır. 
+Uygulama, Windows ağ kartı DNS adreslerini düzenlemek ve **WinDivert 2.2** ağ sürücüsünü yüklemek için **Yönetici Yetkisi (Administrator Privileges)** gerektirir. Sürücü dosyaları `assets/windivert/` altında imzalı olarak gelir; çalışırken `%APPDATA%\NetFireDNS\bin\windivert\` klasörüne kopyalanır ve son tanıtıcı kapandığında Windows tarafından kaldırılır. 
 
 Derlenmiş `.exe` dosyaları imzasız (unsigned executable) olduğu için Windows Defender veya bazı antivirüs yazılımları ağ sürücüsü müdahalesinden dolayı "yalancı pozitif" (false-positive) uyarısı verebilir. Kodların tamamı açık kaynaklıdır ve incelemenize açıktır.
 
@@ -381,7 +381,6 @@ Motor kendi kodumuzla yazılmıştır; aşağıdaki açık kaynak projelerin kod
 
 - [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) — ValdikSS (Apache-2.0)
 - [zapret](https://github.com/bol-van/zapret) — bol-van (MIT)
-- [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) — Flowseal (MIT)
 
 ---
 
@@ -390,4 +389,4 @@ Motor kendi kodumuzla yazılmıştır; aşağıdaki açık kaynak projelerin kod
 Bu proje **Berk Elmalı** tarafından geliştirilmiş olup [Zorunlu Atıf Şartlı MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
 
 > [!IMPORTANT]
-> **Atıf (Credit) Zorunluluğu**: Bu projenin kodlarını veya herhangi bir bölümünü kopyalayan, özelleştiren, yeniden dağıtan veya çatal (fork) oluşturan herkes, projenin **Berk Elmalı** tarafından geliştirildiğini ve orijinal depo bağlantısını (**https://github.com/berkelmali/Discord-DNS**) açıkça belirtmek **ZORUNDADIR**.
+> **Atıf (Credit) Zorunluluğu**: Bu projenin kodlarını veya herhangi bir bölümünü kopyalayan, özelleştiren, yeniden dağıtan veya çatal (fork) oluşturan herkes, projenin **Berk Elmalı** tarafından geliştirildiğini ve orijinal depo bağlantısını (**https://github.com/berkelmali/NetFire-DNS**) açıkça belirtmek **ZORUNDADIR**.

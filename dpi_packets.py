@@ -1,5 +1,5 @@
 """
-Discord DNS v3.7 — Packet Surgery Toolkit
+NetFire DNS v3.8 — Packet Surgery Toolkit
 Pure, side-effect-free parsing and rebuilding of IPv4/IPv6 + TCP packets, TLS
 ClientHello (SNI) and HTTP request headers.
 
@@ -622,7 +622,7 @@ def mangle_http_host_header(payload: bytes, name_off: int) -> bytes:
 
 def mix_host_case(payload: bytes) -> bytes:
     """
-    Randomise the case of the Host header's *value* (dIsCoRd.CoM).
+    Randomise the case of the Host header's *value* (eXaMpLe.CoM).
 
     Host names are case-insensitive to servers and resolvers, so this is
     harmless, but a DPI box comparing raw bytes against a blocklist misses it.
